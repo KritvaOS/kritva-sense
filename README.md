@@ -48,8 +48,8 @@ Role first, then the status the document declares. A label is a role, not an app
 | 1 | [AGENTS.md](AGENTS.md) | AUTHORITATIVE for the rules for agents and contributors in this repository; in force | Scope, boundaries, commits, tests, tags |
 | 2 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | AUTHORITATIVE for the acceptance criteria of KOS-SENSE-001 and KOS-SENSE-002; ACCEPTED | What the first task must satisfy |
 | 3 | [planning/TASKS.md](planning/TASKS.md) | AUTHORITATIVE for this repository's task inventory (task registry, approved by D-080) | Which tasks exist and their status |
-| 4 | [planning/MILESTONE.md](planning/MILESTONE.md) | REFERENCE: generated from kritva-program; dates are proposed targets, not approved | Proposed milestones |
-| 5 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: the repository's own record, as of the governance baseline commit | Milestone status and evidence |
+| 4 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
+| 5 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the date it states; not a schedule | Milestone status and evidence |
 | 6 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for the pull-request review list | What a reviewer checks |
 | 7 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | REFERENCE | How to branch, commit, check, merge and tag |
 | 8 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | REFERENCE | What changed |
@@ -105,7 +105,7 @@ No dependency is established. The planned dependencies come from the repository'
 
 ## 8. Milestones and Implementation Plan
 
-Proposed milestones, from [planning/MILESTONE.md](planning/MILESTONE.md) (generated from kritva-program `v2/planning/milestones.json`; edit them there) and the status recorded in [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md):
+Proposed milestone outcomes below; the dates live only in kritva-program `v2/planning/milestones.json` (see the pointer in [planning/MILESTONE.md](planning/MILESTONE.md)), and the status recorded in [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) is a historical snapshot:
 
 | ID | Program milestone | Status recorded here | Outcome (proposed) |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Proposed milestones, from [planning/MILESTONE.md](planning/MILESTONE.md) (genera
 | V2-M7-SENSE-001 | V2-M7 LIVE & RESULTS | TASKS ACCEPTED (KOS-SENSE-005, KOS-SENSE-006; baselined in v6, D-087); milestone not formally closed | Telemetry stream contract validated end to end (software scope). |
 | V2-M8-SENSE-001 | V2-M8 PRODUCTION | CLOSED by the approved [COMPLETION_RECORD.md](COMPLETION_RECORD.md) (KOS-SENSE-007 accepted, D-091; KOS-SENSE-008 accepted, D-092; baselined in v7, D-090); tag `v0.2.0` is an owner action after the merge | Release and security review complete. |
 
-The target dates are in [planning/MILESTONE.md](planning/MILESTONE.md); they are proposed targets, not approved dates and not delivery commitments (program decision PD-001). The status table is "as of the governance baseline commit" and may lag the repository (it once showed the governance baseline as IN_REVIEW). V2-M8-SENSE-001 and V2-M2-SENSE-001 are closed, each by its approved record in [COMPLETION_RECORD.md](COMPLETION_RECORD.md); no other milestone is closed and no other completion record exists. A milestone closes only through an approved `COMPLETION_RECORD.md`; a tag or a merge does not close it.
+The dates are in kritva-program `v2/planning/milestones.json` only, reached through the pointer in [planning/MILESTONE.md](planning/MILESTONE.md); this repository does not copy them. Planning dates are not delivery commitments. The status table is "as of the governance baseline commit" and may lag the repository (it once showed the governance baseline as IN_REVIEW). V2-M8-SENSE-001 and V2-M2-SENSE-001 are closed, each by its approved record in [COMPLETION_RECORD.md](COMPLETION_RECORD.md); no other milestone is closed and no other completion record exists. A milestone closes only through an approved `COMPLETION_RECORD.md`; a tag or a merge does not close it.
 
 ## 9. Tasks and Acceptance Criteria
 

@@ -1,5 +1,7 @@
 # Milestone Status: kritva-sense
 
+> Historical snapshot, not updated and not a schedule. It records the state at the date below; for current milestone dates and status see kritva-program `v2/planning/milestones.json` and the repository README.
+
 As of 2026-11-13 (KOS-SENSE-001 to KOS-SENSE-010 accepted; program decisions D-078 to D-127; tag `v0.1.0`). Task acceptance does not close a milestone: V2-M8-SENSE-001 and V2-M2-SENSE-001 are closed, each by its approved record in `COMPLETION_RECORD.md`; no other milestone is closed and no other completion record exists.
 
 | Milestone | Status | Evidence |
