@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CI headroom (audit finding KCI-SENSE-05, owner-merged pull request, protected path `.github/`): the `unit-tests` job timeout is raised from 10 to 20 minutes. Recent runs took 5 to 8.5 minutes, with the unit gate step alone at about 7 minutes (run 46652936302: 7m15s), so growth of the security or packaging suites could have timed out the only required test check. The job, its steps and the required check name are unchanged; no test, gate rule, contract or code changed. Tasks: None (CI timeout only; no task)
+
 - V2-M2-SENSE-001 completion record: a second record in `COMPLETION_RECORD.md` (the R05 gate reads every `Milestone:` line) for KOS-SENSE-002, 004, 009 and 010, with merge commits, `unit-tests` runs 40994325092, 41275942226, 41761323273 and 43139244187, central approvals A077, D-086, D-101 and D-127, and the deferred work. The owner approves it by merging the pull request; the PR gate reports NEEDS_HUMAN (R05). No release, no tag, no package change. README and milestone status wording follow. V2-M1, V2-M5, V2-M7 and V2-M0 stay not closed.
 
 - KOS-SENSE-010 ACCEPTED: central approval recorded in kritva-program (D-127, approval A494, pull request #103 merged 2026-11-12) on closing commit a072cee (`unit-tests` run 43139244187 PASS, with all 16 mandatory regression cases and all 10 integration scenarios in the log). Status wording only: README, task record, criteria, milestone status and tasks list. With KOS-SENSE-009 and KOS-SENSE-010 both accepted, a completion record for V2-M2-SENSE-001 is possible but it is a separate owner decision and is not made here; the milestone stays open. Review was the interim D-047 role, not independent. No rule, criterion, contract or code changed.
