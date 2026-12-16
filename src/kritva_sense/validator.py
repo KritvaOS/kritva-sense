@@ -242,6 +242,7 @@ def usability(sample, now_ns, now_clock, max_age_ns):
     """Consumer decision: (usable, violations). Only conformant, VALID, fresh samples are usable.
 
     Precedence (contract section 6.1): structural errors, then the declared MISSING/STALE/INVALID state, then freshness.
+    Freshness is not evaluated when now_ns, now_clock or max_age_ns is absent (None), as check_freshness says.
     """
     v = validate_sample(sample)
     if v:
