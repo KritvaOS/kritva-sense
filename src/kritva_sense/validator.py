@@ -59,6 +59,15 @@ def _is_num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+def _in_double_range(n):
+    """True when the integer n converts to a finite IEEE 754 double (section 4: a finite JSON number)."""
+    try:
+        float(n)
+    except OverflowError:
+        return False
+    return True
+
+
 def _sorted(vs):
     return sorted(vs, key=lambda v: (v.path, v.code, v.message))
 
@@ -185,6 +194,8 @@ def _check_measurements(meas, kind, validity):
                 out.append(Violation("MALFORMED_FIELD", path + ".value", "must be a number"))
             elif isinstance(v, float) and not math.isfinite(v):
                 out.append(Violation("NON_FINITE_VALUE", path + ".value", "NaN and infinity are not allowed"))
+            elif isinstance(v, int) and not _in_double_range(v):
+                out.append(Violation("NON_FINITE_VALUE", path + ".value", "integer is beyond the finite IEEE 754 double range"))
         if "unit" in m and spec is not None and m["unit"] != spec[name]:
             out.append(Violation("INVALID_UNIT", path + ".unit", "must be %r for %s" % (spec[name], name)))
     return out
