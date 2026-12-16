@@ -59,6 +59,14 @@ def _sorted(vs):
     return sorted(vs, key=lambda v: (v.path, v.code, v.message))
 
 
+def _is_finite(v):
+    """True when v is a finite IEEE 754 double; an integer beyond that range is not finite (no OverflowError)."""
+    try:
+        return math.isfinite(v)
+    except OverflowError:
+        return False
+
+
 def _object_numbers(obj, fields, path, out):
     """Check that obj is an object holding exactly `fields`, each a finite number. Return the numbers or None."""
     if not isinstance(obj, dict):
@@ -80,7 +88,7 @@ def _object_numbers(obj, fields, path, out):
         if not _is_num(v):
             out.append(Violation("FG_MALFORMED", "%s.%s" % (path, f), "must be a number"))
             ok = False
-        elif not math.isfinite(v):
+        elif not _is_finite(v):
             out.append(Violation("FG_NON_FINITE", "%s.%s" % (path, f), "must be finite"))
             ok = False
         else:
