@@ -269,7 +269,7 @@
     },
     {
       "task_id": "KOS-SENSE-011",
-      "execution": "NOT_STARTED",
+      "execution": "IN_PROGRESS",
       "git_sync": "NOT_COMMITTED",
       "readiness": "IMPLEMENTABLE",
       "evidence": []
