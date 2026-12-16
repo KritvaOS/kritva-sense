@@ -9,7 +9,7 @@ A regression is a change in something a user or a contract may rely on:
 1. **Contract text or schema.** Any change, even to wording, of `contract/SENSE_CONTRACT.md`, `FRAME_GRAPH_CONTRACT.md`, `STREAM_CONTRACT.md` or one of the three schemas.
 2. **Accepted decisions of the reference validators.** A different violation code or path for a fixture, a different resolution result, a different stream diagnostic.
 3. **Command line behaviour documented in the contracts, `GENERATOR.md`, `CONFORMANCE.md` or `RELEASE.md`.** A different exit code, a different diagnostic line, an option that is removed or renamed, output that is no longer byte for byte the same for the same input and seed, an error that is no longer reported on standard error with nothing on standard output.
-4. **A fixed defect coming back.** F-001 (deeply nested JSON), F-002 (a consumer ending the harness with `sys.exit`) and F-003 (an unbounded `--count`), and any defect added to the inventory later.
+4. **A fixed defect coming back.** F-001 (deeply nested JSON), F-002 (a consumer ending the harness with `sys.exit`), F-003 (an unbounded `--count`) and KCI-SENSE-01 (an integer beyond the double range, REG-17), and any defect added to the inventory later.
 5. **A gate that can pass without running.** A listed case with no test, zero tests, a skipped or incomplete run.
 
 Not a regression: a change of an undocumented Python internal (function names, helper layout, private constants), of the wording of a message that the documents do not quote, of timing, of the layout of source files that are not pinned, or an added option, command or diagnostic that no accepted document forbids. The suite deliberately does not pin those, so ordinary refactoring stays free.
@@ -44,4 +44,4 @@ No test and not the gate ever runs it, and a test checks that no test module imp
 3. If the case needs golden data, extend `regression_support.py` and regenerate (above).
 4. Run `python3 scripts/regression_gate.py`: it fails until the row and the test agree.
 
-`MUTATION_RECORD.md` shows, for F-001 to F-003, that the tests fail on the pre-fix code.
+`MUTATION_RECORD.md` shows, for F-001 to F-003 and for KCI-SENSE-01 (REG-17), that the tests fail on the pre-fix code.
