@@ -1,4 +1,4 @@
-"""REG-14 to REG-17: the fixed findings F-001, F-002 and F-003 of KOS-SENSE-008 and audit finding KCI-SENSE-01 stay
+"""REG-14 to REG-18: the fixed findings F-001, F-002 and F-003 of KOS-SENSE-008 and audit finding KCI-SENSE-01 stay
 fixed (AC-1002).
 
 Each test drives the documented command line, not an internal function, so it stays valid when the code is
@@ -151,6 +151,28 @@ class Reg17HugeNumbers(unittest.TestCase):
                 (d / "doc.json").write_text(text, encoding="utf-8")
                 r = R.run_module(module, ["doc.json"], d)
                 self.assertEqual((r.returncode, r.stdout, r.stderr), (0, b"conformant\n", b""))
+
+
+class Reg18FreshnessWithoutContext(unittest.TestCase):
+    """KCI-SENSE-02: missing consumer freshness context means not evaluated, not an exception or INVALID_TIMESTAMP."""
+    REGRESSION = "REG-18"
+
+    def test_any_absent_context_means_freshness_is_not_evaluated(self):
+        sample = R.json.loads((R.ROOT / "tests/contract/fixtures/valid/imu_valid.json").read_text(encoding="utf-8"))["sample"]
+        contexts = ((None, "monotonic", 500_000_000), (2_000_000_000, None, 500_000_000),
+                    (2_000_000_000, "monotonic", None), (None, None, None))
+        for context in contexts:
+            with self.subTest(context=context):
+                self.assertEqual(R.V.check_freshness(sample, *context), [])
+                self.assertEqual(R.V.usability(sample, *context), (True, []))
+
+    def test_structural_errors_and_declared_states_still_take_precedence(self):
+        sample = R.json.loads((R.ROOT / "tests/contract/fixtures/valid/imu_valid.json").read_text(encoding="utf-8"))["sample"]
+        malformed = dict(sample)
+        malformed["frame_id"] = "map"
+        self.assertEqual([v.code for v in R.V.check_freshness(malformed, None, None, None)], ["INVALID_DATA"])
+        stale = R.json.loads((R.ROOT / "tests/contract/fixtures/valid/stale_declared.json").read_text(encoding="utf-8"))["sample"]
+        self.assertEqual([v.code for v in R.V.usability(stale, None, None, None)[1]], ["STALE_DATA"])
 
 
 if __name__ == "__main__":
