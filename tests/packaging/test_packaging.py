@@ -563,7 +563,7 @@ class Release(Base):
             actual = {"Wheel SHA-256": sha256_file(built["wheel"]),
                       "Source distribution SHA-256": sha256_file(built["sdist"]),
                       "Source distribution normalised-content hash": sdist_normalised_hash(built["sdist"])}
-            print("\\nPACKAGING-HASH source_commit=%s wheel_sha256=%s sdist_sha256=%s sdist_normalised=%s" % (
+            print("\nPACKAGING-HASH source_commit=%s wheel_sha256=%s sdist_sha256=%s sdist_normalised=%s" % (
                 source_commit, actual["Wheel SHA-256"], actual["Source distribution SHA-256"],
                 actual["Source distribution normalised-content hash"]))
             # The normalised-content hash is platform-independent and must always match, including on developer
