@@ -166,6 +166,45 @@ class DataQuality(unittest.TestCase):  # AC-204
         self.assertEqual(V.check_sequence(a, b), [])
 
 
+class FreshnessWithoutContext(unittest.TestCase):  # SENSE_CONTRACT 6.1; audit finding KCI-SENSE-02 (issue #84)
+    """Freshness needs now, its clock and max_age_ns; if any is absent, freshness is not evaluated (section 6.1).
+    "Not evaluated" is no freshness violation, as the accepted conformance reference consumer decides; it never
+    raises, and it does not hide a structural error or a declared state."""
+    NOW = 2_000_000_000
+    MAX_AGE = 500_000_000
+    ABSENT = (("now_ns", (None, "monotonic", MAX_AGE)), ("now_clock", (NOW, None, MAX_AGE)),
+              ("max_age_ns", (NOW, "monotonic", None)), ("all", (None, None, None)))
+
+    def test_missing_clock_value_means_freshness_is_not_evaluated(self):
+        s = valid_sample()  # timestamp 1_000_000_000: stale if freshness were evaluated
+        for name, ctx in self.ABSENT:
+            with self.subTest(absent=name):
+                self.assertEqual(V.check_freshness(s, *ctx), [])
+                self.assertEqual(V.usability(s, *ctx), (True, []))
+
+    def test_a_future_sample_is_not_judged_without_context(self):
+        s = valid_sample()
+        s["timestamp"]["value"] = self.NOW + 1
+        self.assertEqual(V.check_freshness(s, None, "monotonic", self.MAX_AGE), [])
+
+    def test_structural_errors_and_declared_states_still_decide(self):
+        bad = valid_sample()
+        bad["frame_id"] = "map"
+        for name, ctx in self.ABSENT:
+            with self.subTest(absent=name):
+                self.assertEqual([v.code for v in V.check_freshness(bad, *ctx)], ["INVALID_DATA"])
+                self.assertEqual([v.code for v in V.usability(bad, *ctx)[1]], ["UNKNOWN_FRAME"])
+                for fixture, code in (("missing_declared", "MISSING_DATA"), ("stale_declared", "STALE_DATA"),
+                                      ("invalid_declared", "INVALID_DATA")):
+                    ok, viol = V.usability(dict(load("valid"))[fixture]["sample"], *ctx)
+                    self.assertEqual((ok, [v.code for v in viol]), (False, [code]))
+
+    def test_with_full_context_freshness_is_still_evaluated(self):
+        s = valid_sample()
+        self.assertEqual([v.code for v in V.check_freshness(s, self.NOW, "monotonic", self.MAX_AGE)], ["STALE_DATA"])
+        self.assertEqual([v.code for v in V.check_freshness(s, self.NOW, "utc", self.MAX_AGE)], ["INVALID_TIMESTAMP"])
+
+
 class ContractConsistency(unittest.TestCase):  # AC-201, AC-005 guard
     def test_schema_is_scoped_as_a_structural_subset(self):
         schema = json.loads((ROOT / "contract" / "sense-sample.schema.json").read_text(encoding="utf-8"))
