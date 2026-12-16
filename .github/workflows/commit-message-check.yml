@@ -1,5 +1,6 @@
-# commit-message-check.yml: GitHub Actions check that new commits carry no AI session trailers
-# Security control from kritva-program decision D-032 (follow-up).
+# commit-message-check.yml: GitHub Actions check that new commits carry no AI session trailers and that changed files hold no merge-conflict markers
+# Security control from kritva-program decision D-032 (follow-up). Also fails on merge-conflict markers in the
+# files a pull request adds or changes (audit finding KCI-X-12).
 
 name: commit-message-check
 
@@ -26,3 +27,15 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python3 scripts/security/check_commit_messages.py --range "origin/${BASE_REF}..HEAD"
+      - name: Test the merge-conflict marker checker
+        run: python3 scripts/test_check_conflict_markers.py -v
+      - name: Check changed files for merge-conflict markers
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          BASE="origin/${BASE_REF}"
+          if ! git rev-parse --verify --quiet "${BASE}^{commit}" >/dev/null; then
+            git fetch --no-tags origin "${BASE_REF}"
+            BASE=FETCH_HEAD
+          fi
+          git diff --name-only --diff-filter=AMR -z "$BASE" HEAD | xargs -0 -r python3 scripts/check_conflict_markers.py
