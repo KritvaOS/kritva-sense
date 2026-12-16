@@ -1,8 +1,8 @@
 """REG-14 to REG-18: the fixed findings F-001, F-002 and F-003 of KOS-SENSE-008 and audit finding KCI-SENSE-01 stay
 fixed (AC-1002).
 
-Each test drives the documented command line, not an internal function, so it stays valid when the code is
-reorganised. The mutation record (MUTATION_RECORD.md) shows that each fails on the pre-fix behaviour.
+The cases exercise documented command-line behaviour or the public validator API, not private helpers, so they stay
+valid when the code is reorganised. The mutation record (MUTATION_RECORD.md) shows the pre-fix behaviour.
 """
 import unittest
 
