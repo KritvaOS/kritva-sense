@@ -12,3 +12,13 @@ A one-time check, not part of the suite: it shows that each regression test fail
 | Pins (side effect) | `test_contracts.Reg01ContractPins` | FAIL: 5 pinned modules differ from the pinned hashes, as the pin table is meant to show | PASS |
 
 The check was repeated by running the same classes again on the unmodified tree of this pull request: 7 tests, all passing. The mutation was applied to a scratch copy only; no repository file was changed to produce it.
+
+## KCI-SENSE-01 (REG-17)
+
+A one-time check for audit finding KCI-SENSE-01 (issue #83), made the same way: in the working tree of the fix branch, only the two fixed modules (`frame_graph.py` and `validator.py`) were replaced by their versions on `main` at `44ab5e1`, the tests below were run, and the fixed modules were restored. No other file was changed for the check.
+
+| Finding | Test | Result on the pre-fix modules | Result on the fixed modules |
+|---|---|---|---|
+| KCI-SENSE-01 integer beyond the double range | `test_prior_defects.Reg17HugeNumbers` | FAIL: 8 sub-cases in 4 of 5 tests (frame graph validation and resolution: exit 1 with an `OverflowError` traceback; sample and stream: `10**400` reported conformant, exit 0); the boundary test (largest finite integers stay conformant) passes as it should | PASS |
+| KCI-SENSE-01 fuzz | `tests/contract/test_number_fuzz.py` (seeds 0, 1, 7, 2026, 83) | FAIL: 826 failures and 1239 `OverflowError` errors in 3 of 4 tests | PASS |
+| Pins (side effect) | `test_contracts.Reg01ContractPins` | FAIL: the two modules differ from the pinned hashes | PASS |
