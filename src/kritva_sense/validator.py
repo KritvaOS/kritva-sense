@@ -207,10 +207,13 @@ def check_freshness(sample, now_ns, now_clock, max_age_ns):
     now_ns is the consumer's current time in ns and now_clock the clock it came from ("monotonic" or "utc").
     Returns [] when fresh, STALE_DATA when age exceeds max_age_ns, INVALID_TIMESTAMP when the clocks differ or
     the sample is newer than now_ns, INVALID_DATA when the sample is not conformant. Age equal to the limit is fresh.
+    If now_ns, now_clock or max_age_ns is absent (None), freshness is not evaluated and the result is [] (section 6.1).
     Context-free validation (validate_sample) never evaluates freshness.
     """
     if validate_sample(sample):
         return [Violation("INVALID_DATA", "$", "sample is not conformant; freshness not evaluated")]
+    if now_ns is None or now_clock is None or max_age_ns is None:
+        return []  # section 6.1: absent context, freshness is not evaluated
     if now_clock not in CLOCKS or now_clock != sample["timestamp"]["clock"]:
         return [Violation("INVALID_TIMESTAMP", "timestamp.clock",
                           "sample clock %s differs from the consumer clock %s" % (sample["timestamp"]["clock"], now_clock))]
