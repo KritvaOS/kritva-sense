@@ -36,7 +36,7 @@ PENDING = "PENDING"
 PINS = {
     "src/kritva_sense/__init__.py": "f0232671bf69983a2240359242f8af6d36739b32895fb53d0bab5c5c6ac95582",
     "src/kritva_sense/__main__.py": "14f9721f04349b3c644938d58d04f3e2dbe6cbf70465ebb4f613b70960d4d204",
-    "src/kritva_sense/validator.py": "9d3495cd3f1b4a75fb18f5d90aafc9c0200b193b83911cfa2b02ec1084555113",
+    "src/kritva_sense/validator.py": "af7a336a13ce6f5cd593f0836e7963857006a74d036e490b3b3ffb24a203d347",
     "src/kritva_sense/frame_graph.py": "6a5c3b9b4d41f0610aea3289b5d10c5b99630dde5fb51ffa6e4466ec2411a16e",
     "src/kritva_sense/generator.py": "e2ad1a243b1c029739774a663a8d3927f413f310a35620355578800adec4a7e8",
     "src/kritva_sense/stream.py": "7e66e66f6fb0ca7633cdcc118531baf91bc6c16829a419dea02a0302637ae6cd",
