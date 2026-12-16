@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/KritvaOS/kritva-sense/contract/stream.schema.json",
   "title": "Kritva Sense telemetry stream document, stream contract 0.1.0",
-  "description": "Structural subset of contract/STREAM_CONTRACT.md. It does not express the lifecycle order, the record index rule, the sequence, timestamp, clock and identity checks, or the first and last sequence bounds; those are checked by the reference validator (src/kritva_sense/stream.py) only. Each embedded sample is validated against sense-sample.schema.json and by the Sense data contract 0.1.0, which this document does not change. Where the schema and the contract document differ, the contract document and the reference validator are normative.",
+  "description": "Structural subset of contract/STREAM_CONTRACT.md. Schema validation alone is not sufficient: a consumer must also run the reference validator (src/kritva_sense/stream.py), or an equivalent check of every rule of the contract, before it treats a stream as conformant. The schema expresses the three record kinds and their fields, that the first record is an open record, that there is exactly one open and exactly one close record, and that a stream stating first_sequence or last_sequence has at least one sample record. It does not express that the close record is last, the record index rule, the sequence, timestamp, clock and identity checks, or the first and last sequence bounds; those are checked by the reference validator only. Each embedded sample is validated against sense-sample.schema.json and by the Sense data contract 0.1.0, which this document does not change. Where the schema and the contract document differ, the contract document and the reference validator are normative.",
   "type": "object",
   "additionalProperties": false,
   "required": ["stream_version", "records"],
@@ -10,6 +10,14 @@
     "stream_version": { "const": "0.1.0" },
     "records": {
       "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/open" }],
+      "allOf": [
+        { "contains": { "$ref": "#/$defs/open" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "$ref": "#/$defs/close" }, "minContains": 1, "maxContains": 1 },
+        { "if": { "prefixItems": [{ "required": ["first_sequence"] }] }, "then": { "contains": { "$ref": "#/$defs/sample" } } },
+        { "if": { "contains": { "required": ["record", "last_sequence"], "properties": { "record": { "const": "close" } } } },
+          "then": { "contains": { "$ref": "#/$defs/sample" } } }
+      ],
       "items": {
         "oneOf": [
           { "$ref": "#/$defs/open" },

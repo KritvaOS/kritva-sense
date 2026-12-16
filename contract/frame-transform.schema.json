@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/KritvaOS/kritva-sense/contract/frame-transform.schema.json",
   "title": "Kritva Sense frame graph document",
-  "description": "Structural subset of contract/FRAME_GRAPH_CONTRACT.md. Unit norm of the rotation, self-links, duplicate edges, frames with more than one parent and cycles are checked by the reference implementation (src/kritva_sense/frame_graph.py) only. Where the two differ, the contract document and the reference implementation are normative.",
+  "description": "Structural subset of contract/FRAME_GRAPH_CONTRACT.md. Schema validation alone is not sufficient: a consumer must also run the reference implementation (src/kritva_sense/frame_graph.py), or an equivalent check of every rule of the contract, before it treats a graph as conformant. The schema expresses the field types, the frame id pattern, the unit, that no transform record appears twice word for word and that no rotation component lies outside [-(1 + 1e-9), 1 + 1e-9], which every unit quaternion within the contract tolerance meets. The unit norm of the rotation, self-links, duplicate edges with different values, frames with more than one parent, cycles, and NaN, infinity or integers beyond the IEEE 754 double range in a translation are checked by the reference implementation only. Where the two differ, the contract document and the reference implementation are normative.",
   "type": "object",
   "additionalProperties": false,
   "required": ["contract_version", "transforms"],
@@ -10,6 +10,7 @@
     "contract_version": { "const": "0.1.0" },
     "transforms": {
       "type": "array",
+      "uniqueItems": true,
       "items": { "$ref": "#/$defs/transform" }
     }
   },
@@ -41,13 +42,14 @@
           "additionalProperties": false,
           "required": ["w", "x", "y", "z"],
           "properties": {
-            "w": { "type": "number" },
-            "x": { "type": "number" },
-            "y": { "type": "number" },
-            "z": { "type": "number" }
+            "w": { "$ref": "#/$defs/rotation_component" },
+            "x": { "$ref": "#/$defs/rotation_component" },
+            "y": { "$ref": "#/$defs/rotation_component" },
+            "z": { "$ref": "#/$defs/rotation_component" }
           }
         }
       }
-    }
+    },
+    "rotation_component": { "type": "number", "minimum": -1.000000001, "maximum": 1.000000001 }
   }
 }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/KritvaOS/kritva-sense/contract/sense-sample.schema.json",
   "title": "Kritva Sense sample, contract 0.1.0",
-  "description": "Structural subset of contract/SENSE_CONTRACT.md. It does not express per-kind measurement sets and units, the validity/error_code/measurements coupling, or the context checks (freshness, sequence). Passing this schema does not prove conformance; the prose contract and the reference validator are normative.",
+  "description": "Structural subset of contract/SENSE_CONTRACT.md. Schema validation alone is not sufficient: a consumer must also run the reference validator (src/kritva_sense/validator.py), or an equivalent check of every rule of the contract, before it treats a sample as conformant. The schema expresses the field types and values, the measurement set and unit of each kind, the error_code rule (absent when validity is VALID, required otherwise) and the empty measurements of a MISSING sample. It does not express the finite-number rule for integers beyond the IEEE 754 double range or for NaN and infinity from a parser that accepts them, or the context checks (freshness, sequence). Where the schema and the contract differ, the contract document and the reference validator are normative.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -111,6 +111,53 @@
             "type": "string"
           }
         }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "required": ["validity"], "properties": { "validity": { "const": "VALID" } } },
+      "then": { "not": { "required": ["error_code"] } } },
+    { "if": { "required": ["validity"], "properties": { "validity": { "enum": ["STALE", "MISSING", "INVALID"] } } },
+      "then": { "required": ["error_code"] } },
+    { "if": { "required": ["validity"], "properties": { "validity": { "const": "MISSING" } } },
+      "then": { "properties": { "measurements": { "maxProperties": 0 } } } },
+    { "if": { "required": ["kind", "validity"], "properties": { "kind": { "const": "encoder" }, "validity": { "enum": ["VALID", "STALE", "INVALID"] } } },
+      "then": { "properties": { "measurements": { "$ref": "#/$defs/encoder_measurements" } } } },
+    { "if": { "required": ["kind", "validity"], "properties": { "kind": { "const": "imu" }, "validity": { "enum": ["VALID", "STALE", "INVALID"] } } },
+      "then": { "properties": { "measurements": { "$ref": "#/$defs/imu_measurements" } } } },
+    { "if": { "required": ["kind", "validity"], "properties": { "kind": { "const": "range" }, "validity": { "enum": ["VALID", "STALE", "INVALID"] } } },
+      "then": { "properties": { "measurements": { "$ref": "#/$defs/range_measurements" } } } },
+    { "if": { "required": ["kind", "validity"], "properties": { "kind": { "const": "temperature" }, "validity": { "enum": ["VALID", "STALE", "INVALID"] } } },
+      "then": { "properties": { "measurements": { "$ref": "#/$defs/temperature_measurements" } } } }
+  ],
+  "$defs": {
+    "encoder_measurements": {
+      "type": "object", "additionalProperties": false, "required": ["position"],
+      "properties": {
+        "position": { "properties": { "unit": { "const": "rad" } } }
+      }
+    },
+    "imu_measurements": {
+      "type": "object", "additionalProperties": false, "required": ["accel_x", "accel_y", "accel_z", "gyro_x", "gyro_y", "gyro_z"],
+      "properties": {
+        "accel_x": { "properties": { "unit": { "const": "m/s^2" } } },
+        "accel_y": { "properties": { "unit": { "const": "m/s^2" } } },
+        "accel_z": { "properties": { "unit": { "const": "m/s^2" } } },
+        "gyro_x": { "properties": { "unit": { "const": "rad/s" } } },
+        "gyro_y": { "properties": { "unit": { "const": "rad/s" } } },
+        "gyro_z": { "properties": { "unit": { "const": "rad/s" } } }
+      }
+    },
+    "range_measurements": {
+      "type": "object", "additionalProperties": false, "required": ["distance"],
+      "properties": {
+        "distance": { "properties": { "unit": { "const": "m" } } }
+      }
+    },
+    "temperature_measurements": {
+      "type": "object", "additionalProperties": false, "required": ["temperature"],
+      "properties": {
+        "temperature": { "properties": { "unit": { "const": "K" } } }
       }
     }
   }

@@ -209,12 +209,13 @@ class ContractConsistency(unittest.TestCase):  # AC-201, AC-005 guard
     def test_schema_is_scoped_as_a_structural_subset(self):
         schema = json.loads((ROOT / "contract" / "sense-sample.schema.json").read_text(encoding="utf-8"))
         self.assertIn("Structural subset", schema["description"])
-        # Rules the schema cannot express are enforced by the validator, not the schema.
+        # The validator enforces every rule; since KCI-SENSE-04 the schema also rejects these two, and
+        # tests/contract/test_schema_strictness.py lists the rules that only the validator checks.
         s = valid_sample()
-        s["error_code"] = "STALE_DATA"  # VALID with error_code: schema allows it, validator rejects it
+        s["error_code"] = "STALE_DATA"  # VALID with error_code
         self.assertEqual([v.code for v in V.validate_sample(s)], ["MALFORMED_FIELD"])
         s = valid_sample()
-        s["measurements"]["accel_x"]["unit"] = "g"  # any string is schema-valid; validator rejects the unit
+        s["measurements"]["accel_x"]["unit"] = "g"  # a unit other than the kind's unit
         self.assertEqual([v.code for v in V.validate_sample(s)], ["INVALID_UNIT"])
 
     def test_schema_mirrors_validator_constants(self):
