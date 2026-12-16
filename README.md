@@ -12,7 +12,7 @@
 | Lifecycle Status | ACTIVE (software scope, synthetic data; the tasks KOS-SENSE-001 to KOS-SENSE-010 are accepted; package 0.2.0 is not published) |
 | Repository Owner | Project owner (role; see section 15) |
 | Security Owner | Security Owner role ([SECURITY.md](SECURITY.md)) |
-| Architecture | Data contract 0.1.0 (task KOS-SENSE-001, ACCEPTED); no wider architecture document yet (see [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md)) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (REFERENCE: modules, data flow, command lines, trust boundaries); the normative interfaces are the Sense, frame graph and stream contracts 0.1.0 in [contract/](contract/) (KOS-SENSE-001, 003 and 005, ACCEPTED) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) and [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) |
 | Acceptance Criteria | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) |
@@ -37,7 +37,7 @@ Kritva Sense is one of the capability repositories planned for Kritva OS V2, nex
 
 ## 3. Architecture
 
-Not yet defined. The architecture and contract are the subject of task KOS-SENSE-001, which is ACCEPTED for contract 0.1.0; its criteria are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) section 3. There is no wider architecture document in this repository yet. The contract is the only interface here that other repositories may rely on, and as a 0.x contract it can still change with a changelog entry and a decision. Interfaces are intended to be contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Sense describes data from sensors; a valid, fresh or well-formed frame in this contract is a software property and says nothing about whether a physical sensor is correct or a robot is safe.
+[ARCHITECTURE.md](ARCHITECTURE.md) describes how the code is arranged: the three contracts and their reference modules, the module dependencies, the data flow of the command lines, the trust boundaries and the test gates. It is a REFERENCE document and governs nothing. The architecture and contract were the subject of task KOS-SENSE-001, which is ACCEPTED for contract 0.1.0; its criteria are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) section 3. The contracts in [contract/](contract/) are the only interfaces here that other repositories may rely on, and as 0.x contracts they can still change with a changelog entry and a decision. Interfaces are intended to be contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Sense describes data from sensors; a valid, fresh or well-formed frame in this contract is a software property and says nothing about whether a physical sensor is correct or a robot is safe.
 
 ## 4. Documents to Read First
 
@@ -73,6 +73,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
 | [pyproject.toml](pyproject.toml), [MANIFEST.in](MANIFEST.in), [release/](release/) | Package metadata (name `kritva-sense`, empty runtime dependencies, console scripts), source distribution manifest, the hash-pinned build tools `build-requirements.txt` and `normalise_sdist.py` (deterministic source distribution) | INPUT; ACCEPTED (KOS-SENSE-007; refreshed by KOS-SENSE-008) | Build tools are pinned apart from the runtime; see [RELEASE.md](RELEASE.md) |
 | [RELEASE.md](RELEASE.md) | Release notes and procedure: the five separate versions, supported functionality, limitations, tag policy, reproducibility and the release record | INPUT; ACCEPTED (KOS-SENSE-007, D-091; KOS-SENSE-008, D-092); release record refreshed from CI run 41298259048 (KOS-SENSE-008 closing commit a8dfb5a) | Checked against the real build by `tests/packaging/`; publishes nothing |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, data flow, command lines, trust boundaries and gates of the reference implementation | REFERENCE | The contracts are normative where they differ |
 | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE) | Rules, contribution steps, security policy, licence | AUTHORITATIVE | |
 | [status/](status/) | `status.json`: the report the program ingests | INPUT; IMPLEMENTED (Stage 1) | Schema 2.0, one row per task; reports facts only and earns no credit |
 | `include/`, `docs/`, `examples/` | Interfaces, documentation, examples | NOT YET IMPLEMENTED (absent) | Added only when a real task needs them |
