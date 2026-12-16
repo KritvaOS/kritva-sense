@@ -22,3 +22,8 @@ A one-time check for audit finding KCI-SENSE-01 (issue #83), made the same way: 
 | KCI-SENSE-01 integer beyond the double range | `test_prior_defects.Reg17HugeNumbers` | FAIL: 8 sub-cases in 4 of 5 tests (frame graph validation and resolution: exit 1 with an `OverflowError` traceback; sample and stream: `10**400` reported conformant, exit 0); the boundary test (largest finite integers stay conformant) passes as it should | PASS |
 | KCI-SENSE-01 fuzz | `tests/contract/test_number_fuzz.py` (seeds 0, 1, 7, 2026, 83) | FAIL: 826 failures and 1239 `OverflowError` errors in 3 of 4 tests | PASS |
 | Pins (side effect) | `test_contracts.Reg01ContractPins` | FAIL: the two modules differ from the pinned hashes | PASS |
+
+
+## KCI-SENSE-02 (REG-18)
+
+The original KCI-SENSE-02 negative control was run by reverting only `validator.py` to the pre-fix `main` implementation. The `FreshnessWithoutContext` contract test then failed with 2 failures and 3 errors (missing `now_ns` and `max_age_ns` raised `TypeError`; absent clock context returned `INVALID_TIMESTAMP`). With the fix restored, all 4 contract tests passed. REG-18 now carries the same externally relied-on library behaviour into the mandatory regression gate: absent context is not evaluated, while malformed samples and producer-declared states still take precedence. The new REG-18 regression test must pass in current CI before this maintenance fix is considered validated.
