@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Proposed task KOS-SENSE-011 (maintenance fixes: bug, test and CI corrections after acceptance, one pull request each) in `planning/TASKS.md`, status NOT_STARTED until the owner registers and starts it (Tasks: None; task record proposal, no code). Fix pull requests that belong to no other open task cite it in their `Task:` footer, since every commit other than docs or chore needs a task.
+
 - CI headroom (audit finding KCI-SENSE-05, owner-merged pull request, protected path `.github/`): the `unit-tests` job timeout is raised from 10 to 20 minutes. Recent runs took 5 to 8.5 minutes, with the unit gate step alone at about 7 minutes (run 46652936302: 7m15s), so growth of the security or packaging suites could have timed out the only required test check. The job, its steps and the required check name are unchanged; no test, gate rule, contract or code changed. Tasks: None (CI timeout only; no task)
 - PR gate `scripts/pipeline/pr_gate.py` updated to a byte-identical copy of the kritva-program template (Tasks: None; tool copy, no task change): static mode reports R06 required workflows and R07 required approvals as NOT_EVALUATED, so its verdict is at most NEEDS_HUMAN and never APPROVE (exit code unchanged: 1 only on REJECT); R03 also covers `ACCEPTANCE_CRITERIA*.md` under any `tasks/` directory and R05 every `COMPLETION_RECORD.md`, each reported by path.
 
