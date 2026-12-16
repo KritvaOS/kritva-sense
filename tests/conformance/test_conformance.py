@@ -29,7 +29,7 @@ PINS = {
     "contract/sense-sample.schema.json": "1f6f0824af55237b0b3e90ddd413ddef8c48e2eb3cd19a7f4244295bd2b9bc6b",
     "contract/frame-transform.schema.json": "ae644360dc5ba0e679a9e616022b4261b2e95fe967da8af1e4d440f718a099e2",
     "contract/stream.schema.json": "12f2003ab9144d820ea6f8aeb629e85fcbc888c6933c60060dd49162fee0ff51",
-    "src/kritva_sense/validator.py": "9d3495cd3f1b4a75fb18f5d90aafc9c0200b193b83911cfa2b02ec1084555113",
+    "src/kritva_sense/validator.py": "af7a336a13ce6f5cd593f0836e7963857006a74d036e490b3b3ffb24a203d347",
     "src/kritva_sense/generator.py": "e2ad1a243b1c029739774a663a8d3927f413f310a35620355578800adec4a7e8",
     "src/kritva_sense/frame_graph.py": "6a5c3b9b4d41f0610aea3289b5d10c5b99630dde5fb51ffa6e4466ec2411a16e",
     "src/kritva_sense/stream.py": "7e66e66f6fb0ca7633cdcc118531baf91bc6c16829a419dea02a0302637ae6cd",
