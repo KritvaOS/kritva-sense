@@ -11,5 +11,5 @@
   "src/kritva_sense/frame_graph.py": "6a5c3b9b4d41f0610aea3289b5d10c5b99630dde5fb51ffa6e4466ec2411a16e",
   "src/kritva_sense/generator.py": "e2ad1a243b1c029739774a663a8d3927f413f310a35620355578800adec4a7e8",
   "src/kritva_sense/stream.py": "7e66e66f6fb0ca7633cdcc118531baf91bc6c16829a419dea02a0302637ae6cd",
-  "src/kritva_sense/validator.py": "af7a336a13ce6f5cd593f0836e7963857006a74d036e490b3b3ffb24a203d347"
+  "src/kritva_sense/validator.py": "a05799f2f93067baae4840b90232037b1c4662a6b76cfb587a24536a2bca145e"
 }
