@@ -83,6 +83,13 @@ def sha256_file(path):
     return sha256_bytes(Path(path).read_bytes())
 
 
+def release_hash_mismatches(recorded, actual):
+    """Return the recorded artifact fields that differ from a build of the recorded source commit."""
+    fields = ("Wheel SHA-256", "Source distribution SHA-256",
+              "Source distribution normalised-content hash")
+    return [key for key in fields if recorded.get(key) != actual.get(key)]
+
+
 def clean_env(**extra):
     """The process environment without any PYTHON* variable, so the source tree cannot leak in through PYTHONPATH."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
@@ -163,6 +170,20 @@ def build(checkout, outdir):
     if r.returncode != 0:
         raise AssertionError("normalise_sdist failed: %s" % r.stderr)
     return {"wheel": wheels[0], "sdist": sdists[0], "raw_sdist": raw, "log": log}
+
+
+def make_checkout_at_commit(commit, dest):
+    """Create a detached worktree of the exact source commit named by RELEASE.md."""
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise AssertionError("release source commit must be a full Git SHA: %r" % commit)
+    ancestor = run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT)
+    if ancestor.returncode != 0:
+        raise AssertionError("release source commit is not an ancestor of the tested revision: %s" % commit)
+    r = run(["git", "worktree", "add", "--detach", dest, commit], cwd=ROOT)
+    if r.returncode != 0:
+        raise AssertionError("cannot check out recorded release source commit %s: %s" %
+                             (commit, r.stderr.strip() or r.stdout.strip()))
+    return Path(dest)
 
 
 def sdist_listing(path):
@@ -514,24 +535,52 @@ class Release(Base):
             self.assertNotIn(PENDING, rec.values(), "the release record is refreshed once KOS-SENSE-008 is submitted")
 
     @mandatory
+    def test_ac707_release_hash_comparison_has_negative_control(self):
+        """AC-707: the release-record comparator accepts the exact hashes and rejects a mutated artifact hash."""
+        recorded = {
+            "Wheel SHA-256": "a" * 64,
+            "Source distribution SHA-256": "b" * 64,
+            "Source distribution normalised-content hash": "c" * 64,
+        }
+        self.assertEqual(release_hash_mismatches(recorded, dict(recorded)), [])
+        mutated = dict(recorded)
+        mutated["Wheel SHA-256"] = "d" * 64
+        self.assertEqual(release_hash_mismatches(recorded, mutated), ["Wheel SHA-256"])
+
+    @mandatory
     def test_ac707_release_record_matches_the_build(self):
-        """AC-707: every recorded hash equals that of the build from this tree (CI platform): the wheel, the source
-        distribution file and its normalised-content hash."""
+        """AC-707: immutable RELEASE.md hashes match a rebuild of its recorded source commit, not current maintenance HEAD."""
         self.need_env()
         rec = self.record()
-        built = ENV["builds"][0]
-        actual = {"Wheel SHA-256": sha256_file(built["wheel"]),
-                  "Source distribution SHA-256": sha256_file(built["sdist"]),
-                  "Source distribution normalised-content hash": sdist_normalised_hash(built["sdist"])}
-        print("\nPACKAGING-HASH wheel_sha256=%s sdist_sha256=%s sdist_normalised=%s" % (
-            actual["Wheel SHA-256"], actual["Source distribution SHA-256"],
-            actual["Source distribution normalised-content hash"]))
-        for key, value in actual.items():
-            if rec[key] == PENDING:
-                continue
-            if rec[key] != value and not IN_CI and key != "Source distribution normalised-content hash":
-                self.skipTest("%s recorded for the CI platform differs on this machine (zlib or tool version)" % key)
-            self.assertEqual(rec[key], value, key)
+        source_commit = rec["Source commit"]
+        checkout = make_checkout_at_commit(source_commit, ENV["tmp"] / "release-source")
+        try:
+            # A change to the pinned build tools requires a separately reviewed release decision; never rebuild the
+            # historical artifact with newer tools and mistake that for a mismatch in the recorded release.
+            self.assertEqual((checkout / "release" / "build-requirements.txt").read_bytes(),
+                             REQUIREMENTS.read_bytes(), "historical release build-tool pins changed")
+            built = build(checkout, ENV["tmp"] / "release-dist")
+            actual = {"Wheel SHA-256": sha256_file(built["wheel"]),
+                      "Source distribution SHA-256": sha256_file(built["sdist"]),
+                      "Source distribution normalised-content hash": sdist_normalised_hash(built["sdist"])}
+            print("\nPACKAGING-HASH source_commit=%s wheel_sha256=%s sdist_sha256=%s sdist_normalised=%s" % (
+                source_commit, actual["Wheel SHA-256"], actual["Source distribution SHA-256"],
+                actual["Source distribution normalised-content hash"]))
+            # The normalised-content hash is platform-independent and must always match, including on developer
+            # machines. Raw archive hashes are compared strictly in CI; local zlib/toolchain differences are explicit.
+            self.assertEqual(rec["Source distribution normalised-content hash"],
+                             actual["Source distribution normalised-content hash"])
+            for key in ("Wheel SHA-256", "Source distribution SHA-256"):
+                if rec[key] != actual[key] and not IN_CI:
+                    self.skipTest("%s recorded for the CI platform differs on this machine (zlib or tool version)" % key)
+                self.assertEqual(rec[key], actual[key], key)
+            self.assertEqual(release_hash_mismatches(rec, actual), [])
+        finally:
+            removed = run(["git", "worktree", "remove", "--force", checkout], cwd=ROOT)
+            if removed.returncode != 0:
+                raise AssertionError("cannot remove historical release worktree: %s" %
+                                     (removed.stderr.strip() or removed.stdout.strip()))
+
 
 
 class Build(Base):
