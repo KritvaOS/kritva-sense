@@ -23,12 +23,12 @@ from kritva_sense import validator as V  # noqa: E402
 # Everything the harness builds on is pinned (AC-607). A change to any of these files, even wording, is a
 # deliberate change: update the pin in the same pull request and record it in planning/CHANGELOG.md.
 PINS = {
-    "contract/SENSE_CONTRACT.md": "f8935feb9efb10dd482e4b7386239295b2180412dbbcbc177aa7a6f86d75abcf",
+    "contract/SENSE_CONTRACT.md": "43db193c926f37aee1d4eadf7a67b861c536278f9f77baeb70be25f22f09d270",
     "contract/FRAME_GRAPH_CONTRACT.md": "a3ded6d06222a7f554127c16265e718f350eef58f0550737be425561c6f10210",
-    "contract/STREAM_CONTRACT.md": "ac6aafea196224509a673c6f4e71c6a983575a24b816cb794669b17e1ff62bf4",
-    "contract/sense-sample.schema.json": "1f6f0824af55237b0b3e90ddd413ddef8c48e2eb3cd19a7f4244295bd2b9bc6b",
-    "contract/frame-transform.schema.json": "ae644360dc5ba0e679a9e616022b4261b2e95fe967da8af1e4d440f718a099e2",
-    "contract/stream.schema.json": "12f2003ab9144d820ea6f8aeb629e85fcbc888c6933c60060dd49162fee0ff51",
+    "contract/STREAM_CONTRACT.md": "9cdd085a1bb7270284ed6cc918e34cd2e014e594a1d514b187e5cbd3a6910f9d",
+    "contract/sense-sample.schema.json": "f39d1f4c7b70899a252d7c7bb0b0fd3410fee39659ca0dc7cf7e073ff4c89ed1",
+    "contract/frame-transform.schema.json": "d928e9340fdd81a088621bfbb385110fa4fd4940a64fa9617524092d0cb34383",
+    "contract/stream.schema.json": "79ddd5b63630e179776e374651ebfcf479f7e6c69772c8074123c0c2665d7b1f",
     "src/kritva_sense/validator.py": "a05799f2f93067baae4840b90232037b1c4662a6b76cfb587a24536a2bca145e",
     "src/kritva_sense/generator.py": "e2ad1a243b1c029739774a663a8d3927f413f310a35620355578800adec4a7e8",
     "src/kritva_sense/frame_graph.py": "6a5c3b9b4d41f0610aea3289b5d10c5b99630dde5fb51ffa6e4466ec2411a16e",

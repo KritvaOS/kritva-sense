@@ -21,11 +21,11 @@ from kritva_sense import stream as S  # noqa: E402
 from kritva_sense import validator as V  # noqa: E402
 
 FIX = Path(__file__).resolve().parent / "fixtures"
-SAMPLE_SCHEMA_SHA256 = "1f6f0824af55237b0b3e90ddd413ddef8c48e2eb3cd19a7f4244295bd2b9bc6b"
-FRAME_SCHEMA_SHA256 = "ae644360dc5ba0e679a9e616022b4261b2e95fe967da8af1e4d440f718a099e2"
+SAMPLE_SCHEMA_SHA256 = "f39d1f4c7b70899a252d7c7bb0b0fd3410fee39659ca0dc7cf7e073ff4c89ed1"
+FRAME_SCHEMA_SHA256 = "d928e9340fdd81a088621bfbb385110fa4fd4940a64fa9617524092d0cb34383"
 # The accepted contract documents and the generator are pinned (AC-507). Any change to them, even wording, is a
 # deliberate change: update the pin in the same pull request and record it in planning/CHANGELOG.md.
-SENSE_CONTRACT_MD_SHA256 = "f8935feb9efb10dd482e4b7386239295b2180412dbbcbc177aa7a6f86d75abcf"
+SENSE_CONTRACT_MD_SHA256 = "43db193c926f37aee1d4eadf7a67b861c536278f9f77baeb70be25f22f09d270"
 FRAME_GRAPH_CONTRACT_MD_SHA256 = "a3ded6d06222a7f554127c16265e718f350eef58f0550737be425561c6f10210"
 VALIDATOR_PY_SHA256 = "a05799f2f93067baae4840b90232037b1c4662a6b76cfb587a24536a2bca145e"
 GENERATOR_PY_SHA256 = "e2ad1a243b1c029739774a663a8d3927f413f310a35620355578800adec4a7e8"

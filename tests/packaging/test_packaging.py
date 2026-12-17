@@ -42,11 +42,11 @@ PINS = {
     "src/kritva_sense/stream.py": "7e66e66f6fb0ca7633cdcc118531baf91bc6c16829a419dea02a0302637ae6cd",
     "src/kritva_sense/conformance.py": "9b43037a2d922c165965318e10a02f72f136323cf24078402e15a164aa9f6d17",
     "contract/FRAME_GRAPH_CONTRACT.md": "a3ded6d06222a7f554127c16265e718f350eef58f0550737be425561c6f10210",
-    "contract/SENSE_CONTRACT.md": "f8935feb9efb10dd482e4b7386239295b2180412dbbcbc177aa7a6f86d75abcf",
-    "contract/STREAM_CONTRACT.md": "ac6aafea196224509a673c6f4e71c6a983575a24b816cb794669b17e1ff62bf4",
-    "contract/frame-transform.schema.json": "ae644360dc5ba0e679a9e616022b4261b2e95fe967da8af1e4d440f718a099e2",
-    "contract/sense-sample.schema.json": "1f6f0824af55237b0b3e90ddd413ddef8c48e2eb3cd19a7f4244295bd2b9bc6b",
-    "contract/stream.schema.json": "12f2003ab9144d820ea6f8aeb629e85fcbc888c6933c60060dd49162fee0ff51",
+    "contract/SENSE_CONTRACT.md": "43db193c926f37aee1d4eadf7a67b861c536278f9f77baeb70be25f22f09d270",
+    "contract/STREAM_CONTRACT.md": "9cdd085a1bb7270284ed6cc918e34cd2e014e594a1d514b187e5cbd3a6910f9d",
+    "contract/frame-transform.schema.json": "d928e9340fdd81a088621bfbb385110fa4fd4940a64fa9617524092d0cb34383",
+    "contract/sense-sample.schema.json": "f39d1f4c7b70899a252d7c7bb0b0fd3410fee39659ca0dc7cf7e073ff4c89ed1",
+    "contract/stream.schema.json": "79ddd5b63630e179776e374651ebfcf479f7e6c69772c8074123c0c2665d7b1f",
 }
 DIST_INFO = {"licenses/LICENSE", "METADATA", "WHEEL", "entry_points.txt", "top_level.txt", "RECORD"}
 EGG_INFO = {"PKG-INFO", "SOURCES.txt", "dependency_links.txt", "entry_points.txt", "top_level.txt"}

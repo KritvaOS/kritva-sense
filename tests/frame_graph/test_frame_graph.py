@@ -15,7 +15,7 @@ from kritva_sense import frame_graph as F  # noqa: E402
 FIX = Path(__file__).resolve().parent / "fixtures"
 TOL = 1e-9
 H = math.sqrt(0.5)
-SAMPLE_SCHEMA_SHA256 = "1f6f0824af55237b0b3e90ddd413ddef8c48e2eb3cd19a7f4244295bd2b9bc6b"
+SAMPLE_SCHEMA_SHA256 = "f39d1f4c7b70899a252d7c7bb0b0fd3410fee39659ca0dc7cf7e073ff4c89ed1"
 
 
 def load(group):

@@ -9,7 +9,7 @@
 | Status | APPROVED as stream contract v0.1.0 by the owner (program decision D-088); KOS-SENSE-005 ACCEPTED. A 0.x contract: it may still change by the rules of section 14 |
 | Owner | Dinesh (interim architecture and safety reviewer, program decision D-047) |
 | Related contracts | [SENSE_CONTRACT.md](SENSE_CONTRACT.md) 0.1.0 (accepted, tag `v0.1.0`) and [FRAME_GRAPH_CONTRACT.md](FRAME_GRAPH_CONTRACT.md) 0.1.0; neither is changed by this document |
-| Machine-readable form | [stream.schema.json](stream.schema.json) (a structural subset: it describes only the three record kinds, so a record of another kind fails the schema, and the reference validator reports it as `STREAM_UNKNOWN_RECORD`) |
+| Machine-readable form | [stream.schema.json](stream.schema.json) (a structural subset, so schema validation alone is not sufficient and the reference validator is required: it describes only the three record kinds, so a record of another kind fails the schema, and the reference validator reports it as `STREAM_UNKNOWN_RECORD`) |
 | Reference validator | `src/kritva_sense/stream.py` |
 | Criteria | [tasks/KOS-SENSE-005/ACCEPTANCE_CRITERIA.md](../tasks/KOS-SENSE-005/ACCEPTANCE_CRITERIA.md) |
 
@@ -34,7 +34,7 @@ A stream document is one JSON object with exactly these fields. Unknown fields a
 | Field | Type | Rule |
 |---|---|---|
 | `stream_version` | string | SemVer of this contract. Supported: `0.1.0`. Otherwise `STREAM_UNSUPPORTED_VERSION`; a value that is not a string is `STREAM_MALFORMED`. |
-| `records` | array | The records in stream order (section 4). An empty array is accepted by the schema and is not conformant (`STREAM_OPEN_MISSING`). A value that is not an array is `STREAM_MALFORMED`. |
+| `records` | array | The records in stream order (section 4). An empty array fails the schema and is not conformant (`STREAM_OPEN_MISSING`). A value that is not an array is `STREAM_MALFORMED`. |
 
 A document that is not a JSON object is `STREAM_MALFORMED`. A missing field is `STREAM_MISSING_FIELD`.
 

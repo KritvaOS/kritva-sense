@@ -270,7 +270,7 @@ class RealSuite(unittest.TestCase):
         with Copy() as c:
             path = c.root / "tests" / "packaging" / "test_packaging.py"
             text = path.read_text(encoding="utf-8")
-            old = '"contract/SENSE_CONTRACT.md": "f8935f'
+            old = '"contract/SENSE_CONTRACT.md": "43db19'
             self.assertIn(old, text)
             path.write_text(text.replace(old, '"contract/SENSE_CONTRACT.md": "00000f', 1), encoding="utf-8")
             r = c.gate()

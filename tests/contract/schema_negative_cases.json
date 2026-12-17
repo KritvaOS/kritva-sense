@@ -1,0 +1,27 @@
+{
+  "description": "Negative cases for the schema rules that no existing invalid fixture covers on its own (KCI-SENSE-04). Each case is a valid fixture with a change applied; it must fail its schema and the reference implementation. Paths are dotted, with list positions as numbers.",
+  "cases": [
+    {"id": "encoder-wrong-unit", "clause": "SENSE_CONTRACT 3.1", "schema": "sense-sample.schema.json",
+     "base": "tests/contract/fixtures/valid/encoder_valid.json", "key": "sample",
+     "set": {"measurements.position.unit": "deg"}},
+    {"id": "range-measurement-missing", "clause": "SENSE_CONTRACT 3.1", "schema": "sense-sample.schema.json",
+     "base": "tests/contract/fixtures/valid/range_valid.json", "key": "sample",
+     "delete": ["measurements.distance"]},
+    {"id": "temperature-measurement-of-another-kind", "clause": "SENSE_CONTRACT 3.1", "schema": "sense-sample.schema.json",
+     "base": "tests/contract/fixtures/valid/temperature_valid.json", "key": "sample",
+     "set": {"measurements.position": {"value": 0.5, "unit": "rad"}}},
+    {"id": "stale-sample-without-error-code", "clause": "SENSE_CONTRACT 3", "schema": "sense-sample.schema.json",
+     "base": "tests/contract/fixtures/valid/stale_declared.json", "key": "sample",
+     "delete": ["error_code"]},
+    {"id": "identical-transform-records", "clause": "FRAME_GRAPH_CONTRACT 6 rule 1", "schema": "frame-transform.schema.json",
+     "base": "tests/frame_graph/fixtures/valid/single_edge.json", "key": "graph",
+     "set": {"transforms.1": {"parent": "world", "child": "base", "translation": {"x": 1, "y": 2, "z": 3},
+                              "translation_unit": "m", "rotation": {"w": 1, "x": 0, "y": 0, "z": 0}}}},
+    {"id": "rotation-component-below-minus-one", "clause": "FRAME_GRAPH_CONTRACT 5", "schema": "frame-transform.schema.json",
+     "base": "tests/frame_graph/fixtures/valid/single_edge.json", "key": "graph",
+     "set": {"transforms.0.rotation.w": 0, "transforms.0.rotation.y": -1.5}},
+    {"id": "close-record-first", "clause": "STREAM_CONTRACT 5", "schema": "stream.schema.json",
+     "base": "tests/stream/fixtures/valid/open_close_no_samples.json", "key": null,
+     "set": {"records.0": {"record": "close", "index": 0}, "records.1": {"record": "open", "index": 1, "stream_id": "stream_one", "sensor_id": "imu.main", "kind": "imu", "clock": "monotonic"}}}
+  ]
+}
