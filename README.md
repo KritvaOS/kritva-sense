@@ -1,6 +1,6 @@
 # kritva-sense
 
-> Planning and governance repository for the Sense data contract of the Kritva OS V2 plan. The repository holds the accepted Sense data contract 0.1.0 (tag `v0.1.0`), a standard-library reference validator with synthetic fixtures and unit tests, acceptance criteria, planning records and pull-request checks. There is no hardware, integration or regression testing, and no sensor driver. The visibility class of this repository is PUBLIC (D-063).
+> Sense data contract repository of the Kritva OS V2 plan. The repository holds the accepted Sense data contract 0.1.0 (tag `v0.1.0`) with the frame graph and stream contracts 0.1.0, the standard-library Python package `kritva-sense` 0.2.0 (reference validators, frame graph, synthetic data generator, stream checker, consumer conformance harness and six command lines; built reproducibly, not published), unit tests, the synthetic integration gate (INT-01 to INT-10) and the regression gate (REG-01 to REG-18), acceptance criteria, planning records and pull-request checks. All tests use synthetic data: there is no hardware testing, no real consumer and no sensor driver. The visibility class of this repository is PUBLIC (D-063).
 
 | Property | Value |
 |---|---|
@@ -12,7 +12,7 @@
 | Lifecycle Status | ACTIVE (software scope, synthetic data; the tasks KOS-SENSE-001 to KOS-SENSE-010 are accepted; package 0.2.0 is not published) |
 | Repository Owner | Project owner (role; see section 15) |
 | Security Owner | Security Owner role ([SECURITY.md](SECURITY.md)) |
-| Architecture | Data contract 0.1.0 (task KOS-SENSE-001, ACCEPTED); no wider architecture document yet (see [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md)) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (REFERENCE: modules, data flow, command lines, trust boundaries); the normative interfaces are the Sense, frame graph and stream contracts 0.1.0 in [contract/](contract/) (KOS-SENSE-001, 003 and 005, ACCEPTED) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) and [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) |
 | Acceptance Criteria | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) |
@@ -37,7 +37,7 @@ Kritva Sense is one of the capability repositories planned for Kritva OS V2, nex
 
 ## 3. Architecture
 
-Not yet defined. The architecture and contract are the subject of task KOS-SENSE-001, which is ACCEPTED for contract 0.1.0; its criteria are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) section 3. There is no wider architecture document in this repository yet. The contract is the only interface here that other repositories may rely on, and as a 0.x contract it can still change with a changelog entry and a decision. Interfaces are intended to be contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Sense describes data from sensors; a valid, fresh or well-formed frame in this contract is a software property and says nothing about whether a physical sensor is correct or a robot is safe.
+[ARCHITECTURE.md](ARCHITECTURE.md) describes how the code is arranged: the three contracts and their reference modules, the module dependencies, the data flow of the command lines, the trust boundaries and the test gates. It is a REFERENCE document and governs nothing. The architecture and contract were the subject of task KOS-SENSE-001, which is ACCEPTED for contract 0.1.0; its criteria are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) section 3. The contracts in [contract/](contract/) are the only interfaces here that other repositories may rely on, and as 0.x contracts they can still change with a changelog entry and a decision. Interfaces are intended to be contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Sense describes data from sensors; a valid, fresh or well-formed frame in this contract is a software property and says nothing about whether a physical sensor is correct or a robot is safe.
 
 ## 4. Documents to Read First
 
@@ -73,6 +73,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
 | [pyproject.toml](pyproject.toml), [MANIFEST.in](MANIFEST.in), [release/](release/) | Package metadata (name `kritva-sense`, empty runtime dependencies, console scripts), source distribution manifest, the hash-pinned build tools `build-requirements.txt` and `normalise_sdist.py` (deterministic source distribution) | INPUT; ACCEPTED (KOS-SENSE-007; refreshed by KOS-SENSE-008) | Build tools are pinned apart from the runtime; see [RELEASE.md](RELEASE.md) |
 | [RELEASE.md](RELEASE.md) | Release notes and procedure: the five separate versions, supported functionality, limitations, tag policy, reproducibility and the release record | INPUT; ACCEPTED (KOS-SENSE-007, D-091; KOS-SENSE-008, D-092); release record refreshed from CI run 41298259048 (KOS-SENSE-008 closing commit a8dfb5a) | Checked against the real build by `tests/packaging/`; publishes nothing |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, data flow, command lines, trust boundaries and gates of the reference implementation | REFERENCE | The contracts are normative where they differ |
 | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE) | Rules, contribution steps, security policy, licence | AUTHORITATIVE | |
 | [status/](status/) | `status.json`: the report the program ingests | INPUT; IMPLEMENTED (Stage 1) | Schema 2.0, one row per task; reports facts only and earns no credit |
 | `include/`, `docs/`, `examples/` | Interfaces, documentation, examples | NOT YET IMPLEMENTED (absent) | Added only when a real task needs them |
@@ -85,7 +86,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | GNU make | Convenience wrapper | any | `make --version` |
 | Git | Branching and the commit checker | any | `git --version` |
 
-There is no build, compiler or package toolchain: the reference validator is plain Python (standard library only) and is run by `make test-unit`. Work follows [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md): branch from an up-to-date `main`, commit with the format in section 12, run the checks, open a pull request.
+There is no compiler and no runtime dependency: the package is plain Python (standard library only). The wheel and source distribution of package 0.2.0 are built with the hash-pinned build tools in [release/build-requirements.txt](release/build-requirements.txt) (`build`, `setuptools` and their dependencies); the packaging tests in `make test-unit` run that build, and [RELEASE.md](RELEASE.md) describes the procedure. The six command lines (`kritva-sense-validate`, `-frame-graph`, `-generator`, `-stream`, `-conformance` and `-version`) are console scripts of the package and also run as `python3 -m kritva_sense...` from a clone with `src/` on the module path. Work follows [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md): branch from an up-to-date `main`, commit with the format in section 12, run the checks, open a pull request.
 
 ```bash
 make check          # check: required planning files exist; commit-message checker tests pass
@@ -172,7 +173,7 @@ Controlling statement ([AGENTS.md](AGENTS.md) section 3, the D-053 form): header
 
 ## 13. Safety and Security
 
-No implementation and no safety case exist at this planning stage: the repository contains no software that runs and no hardware, and it makes no safety claim. The planned contract can still influence what other software does, so its safety implications need human review when it is designed. The planning records state that any hardware-in-loop or physical validation claim stays gated on program milestone V2-M6 (HOLD) and that no architecture or safety reviewer was assigned when the criteria were written (program decision PD-007, since resolved on an interim basis by D-047: both roles are assigned to the owner). Software acceptance, tests, simulation and mocks are never described as hardware or safety validation. Sense describes data from sensors; a valid, fresh or well-formed frame in this contract is a software property and says nothing about whether a physical sensor is correct or a robot is safe.
+No safety case exists, and the repository makes no safety claim. The software here (the reference validators, frame graph, generator, stream checker and conformance harness of package 0.2.0) runs on synthetic data only; there is no hardware and no sensor driver. The contracts can still influence what other software does, so their safety implications need human review. The planning records state that any hardware-in-loop or physical validation claim stays gated on program milestone V2-M6 (HOLD) and that no architecture or safety reviewer was assigned when the criteria were written (program decision PD-007, since resolved on an interim basis by D-047: both roles are assigned to the owner). Software acceptance, tests, simulation and mocks are never described as hardware or safety validation. Sense describes data from sensors; a valid, fresh or well-formed frame in this contract is a software property and says nothing about whether a physical sensor is correct or a robot is safe.
 
 **Reporting a vulnerability:** follow [SECURITY.md](SECURITY.md). It names GitHub private vulnerability reporting as the first route and gives a direct-contact fallback. The Security Owner reports having tested the reporting route on 18 October 2026 (D-068); that is ATTESTED, not independently verified, and nothing here promises a response time. Never put details of an unfixed vulnerability in a public issue, pull request or commit message.
 
