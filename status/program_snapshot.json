@@ -55,9 +55,11 @@
   },
   "program": {
     "baseline_approved": true,
-    "baseline_version": 13,
-    "generated_at": "2026-11-13T17:29:34Z",
-    "release_state": "READY",
+    "baseline_version": 20,
+    "generated_at": "2026-12-19T07:01:45Z",
+    "release_evaluated_at": "2026-12-19T07:01:45Z",
+    "release_scope": "program",
+    "release_state": "NOT_READY",
     "view": "https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md"
   },
   "repo": "Sense",
