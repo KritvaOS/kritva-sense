@@ -2,7 +2,7 @@
 
 # Progress: KritvaOS/kritva-sense
 
-Derived snapshot of the kritva-program status view, taken 2026-11-13T17:29:34Z at baseline v13 (APPROVED). It can lag the program. The program view is the record: [https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md).
+Derived snapshot of the kritva-program status view, taken 2026-12-19T07:01:45Z at baseline v20 (APPROVED). It can lag the program. The program view is the record: [https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md).
 
 This repository sends facts only and earns no program credit by itself. Acceptance is decided by kritva-program, and this file never approves anything.
 
@@ -54,6 +54,6 @@ Tasks in the approved program baseline. Weight is the baseline weight. Acceptanc
 | Execution | 11 of 11 baselined tasks reported COMPLETE by this repository | this repository's own report |
 | Evidence | no evidence gap recorded for this repository in the program's evidence health | the program's CI run verification |
 | Acceptance | 52 / 52 weight (bar above) | kritva-program approvals |
-| Release readiness | READY for the program; this progress figure is not readiness | program gates |
+| Release readiness | Program-level only: NOT_READY, evaluated 2026-12-19T07:01:45Z (READY means no open program release gate and every baseline task credited). It is not this repository's or any deliverable's readiness, and this progress figure is not readiness | program gates |
 
 Reported execution is not acceptance, and a bar is not release readiness. Refresh this file by running `tools/publish_repo_progress.py` in kritva-program and merging the resulting pull request here.
