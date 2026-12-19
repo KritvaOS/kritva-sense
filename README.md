@@ -82,7 +82,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 
 | Tool | Purpose | Version | Check |
 |---|---|---|---|
-| Python 3 | Check scripts, PR gate, tests (standard library only) | 3.12 in CI; the scripts use only the standard library | `python3 --version` |
+| Python 3 | Check scripts, PR gate, tests (standard library only) | 3.12.16 in CI; the scripts use only the standard library | `python3 --version` |
 | GNU make | Convenience wrapper | any | `make --version` |
 | Git | Branching and the commit checker | any | `git --version` |
 

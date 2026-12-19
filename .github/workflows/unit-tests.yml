@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   unit-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Recent runs took 5 to 8.5 minutes (the unit gate step alone about 7 minutes); 20 leaves clear headroom.
     timeout-minutes: 20
     steps:
@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - name: Structure checks
         run: make check docs-check
       - name: Unit gate
