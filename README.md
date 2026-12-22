@@ -140,14 +140,15 @@ The dates are in kritva-program `v2/planning/milestones.json` only, reached thro
 
 ## 11. Build, Test, Regression and Validation
 
-CI runs five workflows. `make check` is a local command and is not the same as CI.
+CI runs six workflows. The `main` ruleset, read 2026-12-22, requires six checks: secret-scan, commit-message-check, pr-acceptance-gate, unit-tests, readme-check and progress-check. `make check` is a local command and is not the same as CI.
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
 | `commit-message-check` | pull requests | the commit checker's unit tests, and the checker on the pull request's commits (rejects AI-session trailers and links only); the unit tests of `scripts/check_conflict_markers.py`, and that checker on every file the pull request adds or changes (fails on merge-conflict marker lines) |
 | `pr-acceptance-gate` | pull requests | `scripts/pipeline/pr_gate.py static` against `.github/kritva-gate.json`: report-only rules R01 commit format, R02 task exists and is open, R03 acceptance criteria changed, R04 protected paths, R05 completion record, R06 required workflows, R07 required approvals, R08 dependencies. REJECT fails the check; NEEDS_HUMAN and APPROVE pass it; it posts or updates a report comment and approves and merges nothing |
 | `unit-tests` | pull requests; push to `main` | `make check docs-check`, then `make test-unit`: the contract, frame graph, generator, stream, conformance, status, packaging and security tests; a green run is evidence only once the task is approved |
-| `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; not a required check yet, D-067) |
+| `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; a required check in the `main` ruleset) |
+| `progress-check` | pull requests; push to `main` | `python3 scripts/progress_report.py --check`: `status/STATUS.md` against its pinned program snapshot (the same as `make progress-check`) |
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
 
 | Command | Effect | Notes |

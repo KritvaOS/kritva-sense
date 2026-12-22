@@ -19,7 +19,7 @@ Kritva Sense owns: sensor identity, timestamps, units, frame and coordinate conv
 - Exactly one footer line, `Task: KOS-SENSE-NNN` or `Tasks: KOS-SENSE-NNN, KOS-SENSE-NNN`; a docs or chore commit that implements no task uses `Tasks: None (reason)`. Check with `python3 scripts/security/check_commit_format.py --range origin/main..HEAD`.
 - Merge method is a merge commit (kritva-program D-053). PRs use `.github/PULL_REQUEST_TEMPLATE.md`.
 - Never add a `Claude-Session:` trailer or a claude.ai session link to a commit. `commit-message-check` blocks them.
-- Open a PR; do not push to `main`. Required checks: secret-scan, commit-message-check and pr-acceptance-gate (D-061).
+- Open a PR; do not push to `main`. Required checks (the `main` ruleset, read 2026-12-22): secret-scan, commit-message-check, pr-acceptance-gate, unit-tests, readme-check and progress-check. D-061 set the first three.
 
 ## 4. Secrets
 
