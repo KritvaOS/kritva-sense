@@ -12,11 +12,16 @@ EXECUTION = {"NOT_STARTED": "NOT_STARTED", "READY": "NOT_STARTED", "IN_PROGRESS"
              "IN_REVIEW": "COMPLETE", "CHANGES_REQUESTED": "IN_PROGRESS", "ACCEPTED": "COMPLETE"}
 
 
-def tasks_md():
+# A task row whose status says it is outside the program baseline stays in planning/TASKS.md but is not
+# reported: kritva-program accepts only baselined task IDs in a status report (D-116).
+OUTSIDE_BASELINE = "outside the program baseline"
+
+
+def tasks_md(include_outside=False):
     rows = {}
     for line in (ROOT / "planning" / "TASKS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\| (KOS-SENSE-(?:M0-)?\d+) \| [^|]+ \| ([A-Z_]+)", line)
-        if m:
+        if m and (include_outside or OUTSIDE_BASELINE not in line):
             rows[m.group(1)] = m.group(2)
     return rows
 
@@ -36,6 +41,10 @@ class StatusReport(unittest.TestCase):
     def test_one_row_per_task_in_tasks_md(self):
         listed = tasks_md()
         self.assertEqual(sorted(t["task_id"] for t in self.doc["tasks"]), sorted(listed))
+
+    def test_tasks_outside_the_baseline_are_not_reported(self):
+        outside = set(tasks_md(include_outside=True)) - set(tasks_md())
+        self.assertFalse(outside & {t["task_id"] for t in self.doc["tasks"]})
 
     def test_execution_follows_tasks_md_status(self):
         listed = tasks_md()
